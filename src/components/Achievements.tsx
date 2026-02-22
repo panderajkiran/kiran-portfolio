@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, type Variants } from "framer-motion";
 import { achievementsData } from "@/data/achievements";
 import { Award, TrendingUp, Users, Star, CheckCircle2 } from "lucide-react";
 
@@ -35,12 +35,12 @@ const categoryColors: Record<string, { bg: string; border: string; text: string 
     },
 };
 
-const fadeUp = {
+const fadeUp: Variants = {
     hidden: { opacity: 0, y: 40 },
     visible: (delay: number = 0) => ({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.6, delay, ease: "easeOut" },
+        transition: { duration: 0.6, delay, ease: "easeOut" as const },
     }),
 };
 

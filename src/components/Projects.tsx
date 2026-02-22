@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView, AnimatePresence, type Variants } from "framer-motion";
 import { projectsData, type Project } from "@/data/projects";
 import {
     ExternalLink,
@@ -15,12 +15,12 @@ import {
     Zap,
 } from "lucide-react";
 
-const fadeUp = {
+const fadeUp: Variants = {
     hidden: { opacity: 0, y: 40 },
     visible: (delay: number = 0) => ({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.6, delay, ease: "easeOut" },
+        transition: { duration: 0.6, delay, ease: "easeOut" as const },
     }),
 };
 
@@ -491,14 +491,6 @@ export default function Projects() {
                     </>
                 )}
             </AnimatePresence>
-
-            <style jsx>{`
-        @media (max-width: 768px) {
-          .featured-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
         </section>
     );
 }

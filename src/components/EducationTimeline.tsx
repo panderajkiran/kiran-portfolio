@@ -1,36 +1,37 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, type Variants } from "framer-motion";
 import { educationData } from "@/data/education";
 import { GraduationCap, MapPin, Calendar, CheckCircle2 } from "lucide-react";
 
-const fadeLeft = {
+const fadeLeft: Variants = {
     hidden: { opacity: 0, x: -50 },
     visible: (delay: number = 0) => ({
         opacity: 1,
         x: 0,
-        transition: { duration: 0.6, delay, ease: "easeOut" },
+        transition: { duration: 0.6, delay, ease: "easeOut" as const },
     }),
 };
 
-const fadeRight = {
+const fadeRight: Variants = {
     hidden: { opacity: 0, x: 50 },
     visible: (delay: number = 0) => ({
         opacity: 1,
         x: 0,
-        transition: { duration: 0.6, delay, ease: "easeOut" },
+        transition: { duration: 0.6, delay, ease: "easeOut" as const },
     }),
 };
 
-const fadeUp = {
+const fadeUp: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: (delay: number = 0) => ({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.6, delay, ease: "easeOut" },
+        transition: { duration: 0.6, delay, ease: "easeOut" as const },
     }),
 };
+
 
 export default function EducationTimeline() {
     const ref = useRef(null);
@@ -184,17 +185,6 @@ export default function EducationTimeline() {
                     })}
                 </div>
             </div>
-
-            <style jsx>{`
-        @media (max-width: 768px) {
-          .timeline-vertical-line {
-            left: 20px !important;
-          }
-          .timeline-row {
-            grid-template-columns: 40px 1fr !important;
-          }
-        }
-      `}</style>
         </section>
     );
 }

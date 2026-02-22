@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowDown, BriefcaseIcon, MessageCircle } from "lucide-react";
 import dynamic from "next/dynamic";
 
 const ThreeBackground = dynamic(() => import("./ThreeBackground"), { ssr: false });
 
-const fadeUp = {
+const fadeUp: Variants = {
     hidden: { opacity: 0, y: 40 },
     visible: (delay: number) => ({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.7, delay, ease: "easeOut" },
+        transition: { duration: 0.7, delay, ease: "easeOut" as const },
     }),
 };
 

@@ -385,3 +385,47 @@ img {
 .nav-link.active::after {
   width: 100%;
 }
+
+/* ─── Component Responsive Overrides ────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* Navbar */
+  .desktop-nav {
+    display: none !important;
+  }
+
+  .mobile-menu-btn {
+    display: block !important;
+  }
+
+  /* About section */
+  .about-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Education timeline */
+  .timeline-vertical-line {
+    left: 20px !important;
+  }
+
+  .timeline-row {
+    grid-template-columns: 40px 1fr !important;
+  }
+
+  /* Projects featured grid */
+  .featured-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Contact grid */
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ─── Form focus states ──────────────────────────────────────────── */
+textarea:focus,
+input:focus {
+  border-color: rgba(124, 58, 237, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}

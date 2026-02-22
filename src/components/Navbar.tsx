@@ -122,8 +122,8 @@ export default function Navbar() {
                                         handleNavClick(link.href);
                                     }}
                                     className={`nav-link ${activeSection === link.href.replace("#", "")
-                                            ? "active"
-                                            : ""
+                                        ? "active"
+                                        : ""
                                         }`}
                                 >
                                     {link.label}
@@ -198,17 +198,6 @@ export default function Navbar() {
                     </motion.div>
                 )}
             </AnimatePresence>
-
-            <style jsx>{`
-        @media (max-width: 768px) {
-          .desktop-nav {
-            display: none !important;
-          }
-          .mobile-menu-btn {
-            display: block !important;
-          }
-        }
-      `}</style>
         </>
     );
 }

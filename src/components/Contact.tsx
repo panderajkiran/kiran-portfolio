@@ -1,15 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, type Variants } from "framer-motion";
 import { Send, Linkedin, Github, Mail, CheckCircle2, AlertCircle } from "lucide-react";
 
-const fadeUp = {
+const fadeUp: Variants = {
     hidden: { opacity: 0, y: 40 },
     visible: (delay: number = 0) => ({
         opacity: 1,
         y: 0,
-        transition: { duration: 0.6, delay, ease: "easeOut" },
+        transition: { duration: 0.6, delay, ease: "easeOut" as const },
     }),
 };
 
@@ -414,19 +414,6 @@ export default function Contact() {
                     &bull; B.Tech Data Science 2028
                 </p>
             </div>
-
-            <style jsx>{`
-        @media (max-width: 768px) {
-          .contact-grid {
-            grid-template-columns: 1fr !important;
-          }
-        }
-        textarea:focus,
-        input:focus {
-          border-color: rgba(124, 58, 237, 0.5) !important;
-          box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
-        }
-      `}</style>
         </section>
     );
 }
