@@ -34,7 +34,7 @@ export const educationData: EducationEntry[] = [
         degree: "Diploma – Computer Science Engineering",
         institution: "Government Polytechnic College",
         duration: "2022 – 2025",
-        location: "Andhra Pradesh",
+        location: "Telanagan, Nizamabad dist",
         grade: "Percentage: 89%",
         description:
             "Completed a three-year diploma in Computer Science Engineering, building a strong foundation in programming, networking, and software development fundamentals.",
