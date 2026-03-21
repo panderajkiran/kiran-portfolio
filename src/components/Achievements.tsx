@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView, type Variants } from "framer-motion";
 import { achievementsData } from "@/data/achievements";
-import { Award, TrendingUp, Users, Star, CheckCircle2 } from "lucide-react";
+import { Award, TrendingUp, Users, Star, CheckCircle2, ExternalLink } from "lucide-react";
 
 const iconMap: Record<string, React.ReactNode> = {
     Award: <Award size={24} />,
@@ -211,6 +211,53 @@ export default function Achievements() {
                                         </motion.li>
                                     ))}
                                 </ul>
+
+                                {/* Links */}
+                                {item.links && item.links.length > 0 && (
+                                    <div
+                                        style={{
+                                            display: "flex",
+                                            flexWrap: "wrap",
+                                            gap: "0.75rem",
+                                            marginTop: "1.5rem",
+                                        }}
+                                    >
+                                        {item.links.map((link, i) => (
+                                            <a
+                                                key={i}
+                                                href={link.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                style={{
+                                                    display: "inline-flex",
+                                                    alignItems: "center",
+                                                    gap: "0.4rem",
+                                                    fontSize: "0.78rem",
+                                                    fontWeight: 600,
+                                                    color: colors.text,
+                                                    background: colors.bg,
+                                                    border: `1px solid ${colors.border}`,
+                                                    padding: "0.4rem 0.8rem",
+                                                    borderRadius: "6px",
+                                                    textDecoration: "none",
+                                                    transition: "all 0.2s ease",
+                                                    cursor: "pointer",
+                                                }}
+                                                onMouseEnter={(e) => {
+                                                    e.currentTarget.style.filter = "brightness(1.2)";
+                                                    e.currentTarget.style.transform = "translateY(-2px)";
+                                                }}
+                                                onMouseLeave={(e) => {
+                                                    e.currentTarget.style.filter = "none";
+                                                    e.currentTarget.style.transform = "none";
+                                                }}
+                                            >
+                                                {link.label}
+                                                <ExternalLink size={12} />
+                                            </a>
+                                        ))}
+                                    </div>
+                                )}
                             </motion.div>
                         );
                     })}

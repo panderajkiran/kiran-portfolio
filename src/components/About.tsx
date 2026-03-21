@@ -18,7 +18,7 @@ const fadeUp: Variants = {
 const highlights = [
     {
         icon: <GraduationCap size={18} />,
-        text: "B.Tech Data Science, Gokaraji Rangaraju Institute of Engineering and Technology ",
+        text: "B.Tech Data Science, Gokaraju Rangaraju Institute of Engineering and Technology ",
     },
     {
         icon: <Code2 size={18} />,

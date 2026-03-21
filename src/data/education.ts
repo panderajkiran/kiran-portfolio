@@ -14,8 +14,8 @@ export const educationData: EducationEntry[] = [
     {
         id: 1,
         degree: "B.Tech – Data Science",
-        institution: "Vasavi College of Engineering",
-        duration: "2023 – 2027",
+        institution: "Gokaraju Rangaraju Institute of Engineering and Technology",
+        duration: "2025 – 2028",
         location: "Hyderabad, Telangana",
         grade: "Current CGPA: 8.2",
         description:
@@ -33,7 +33,7 @@ export const educationData: EducationEntry[] = [
         id: 2,
         degree: "Diploma – Computer Science Engineering",
         institution: "Government Polytechnic College",
-        duration: "2020 – 2023",
+        duration: "2022 – 2025",
         location: "Andhra Pradesh",
         grade: "Percentage: 89%",
         description:
@@ -51,7 +51,7 @@ export const educationData: EducationEntry[] = [
         degree: "Secondary School Certificate (SSC)",
         institution: "Sri Vijaya Sai High School",
         duration: "Completed 2020",
-        location: "Andhra Pradesh",
+        location: "Telangana",
         grade: "Percentage: 95%",
         description:
             "Completed schooling with outstanding academic performance, demonstrating early aptitude for mathematics and science subjects.",

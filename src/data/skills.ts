@@ -54,8 +54,6 @@ export const skillsData: SkillCategory[] = [
             "Git & GitHub",
             "OOP",
             "DSA",
-            "Machine Learning",
-            "Agile",
             "Vercel",
             "VS Code",
             "Postman",
