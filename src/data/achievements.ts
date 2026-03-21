@@ -5,6 +5,7 @@ export interface Achievement {
     title: string;
     organization?: string;
     highlights: string[];
+    links?: { label: string; url: string }[];
 }
 
 export const achievementsData: Achievement[] = [
@@ -13,11 +14,15 @@ export const achievementsData: Achievement[] = [
         category: "certification",
         icon: "Award",
         title: "Technical Certifications",
-        organization: "Multiple Platforms",
+        organization: "Coursera, Udemy",
         highlights: [
-            "Java Programming – completed structured certification covering OOP, collections, and multithreading",
-            "SQL & Database Design – certified in relational database fundamentals and query optimization",
-            "Web Development Fundamentals – HTML, CSS, JavaScript certification from reputed online platform",
+            "Javascript Programming – completed structured certification covering basics of javascript",
+            " Version Control with Git and GitHub – completed structured certification covering basics of git and github",
+            "Web Development Fundamentals – HTML, CSS, JavaScript certification from Udemy",
+        ],
+        links: [
+            { label: "JS Certification", url: "https://coursera.org/share/e949656cabfef5b1aec42b0352ecc104" },
+            { label: "Git Certification", url: "https://coursera.org/share/d3b7075e1bc54a872a1628d1eebca090" }
         ],
     },
     {

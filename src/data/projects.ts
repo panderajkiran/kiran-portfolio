@@ -15,7 +15,7 @@ export interface Project {
 
 export const projectsData: Project[] = [
     {
-        id: "energy-analysis",
+        id: "Smart-Energy-Analysis-System",
         title: "Web-Based Energy Analysis System",
         shortDescription:
             "A full-stack platform for real-time monitoring, analysis, and reporting of energy consumption data.",
