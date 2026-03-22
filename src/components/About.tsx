@@ -115,7 +115,7 @@ export default function About() {
                                 width: "150px",
                                 height: "150px",
                                 borderRadius: "50%",
-                                background: "radial-gradient(circle, rgba(124,58,237,0.2), transparent)",
+                                background: "radial-gradient(circle, rgba(142,110,225,0.1), transparent)",
                                 zIndex: 0,
                             }}
                         />
@@ -126,18 +126,18 @@ export default function About() {
                                 width: "160px",
                                 height: "160px",
                                 borderRadius: "50%",
-                                background: "linear-gradient(135deg, rgba(124,58,237,0.3), rgba(56,189,248,0.2))",
-                                border: "3px solid rgba(124,58,237,0.4)",
+                                background: "linear-gradient(135deg, rgba(142,110,225,0.15), rgba(225,110,181,0.1))",
+                                border: "3px solid rgba(142,110,225,0.2)",
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
                                 fontFamily: "Sora, sans-serif",
                                 fontSize: "3rem",
                                 fontWeight: 700,
-                                color: "#a78bfa",
+                                color: "#8e6ee1",
                                 position: "relative",
                                 zIndex: 1,
-                                boxShadow: "0 0 40px rgba(124,58,237,0.2)",
+                                boxShadow: "0 0 40px rgba(142,110,225,0.15)",
                             }}
                             className="float-animation"
                         >
@@ -151,7 +151,7 @@ export default function About() {
                                     fontFamily: "Sora, sans-serif",
                                     fontSize: "1.3rem",
                                     fontWeight: 700,
-                                    color: "#f9fafb",
+                                    color: "#2d2438",
                                     marginBottom: "0.3rem",
                                 }}
                             >
@@ -179,8 +179,8 @@ export default function About() {
                                 style={{
                                     padding: "0.5rem 1rem",
                                     borderRadius: "9999px",
-                                    background: "rgba(124,58,237,0.15)",
-                                    border: "1px solid rgba(124,58,237,0.3)",
+                                    background: "rgba(168,41,201,0.15)",
+                                    border: "1px solid rgba(168,41,201,0.3)",
                                     color: "var(--accent-violet-light)",
                                     fontSize: "0.8rem",
                                     fontWeight: 500,
@@ -197,8 +197,8 @@ export default function About() {
                                 style={{
                                     padding: "0.5rem 1rem",
                                     borderRadius: "9999px",
-                                    background: "rgba(56,189,248,0.12)",
-                                    border: "1px solid rgba(56,189,248,0.3)",
+                                    background: "rgba(229,82,213,0.12)",
+                                    border: "1px solid rgba(229,82,213,0.3)",
                                     color: "var(--accent-blue-light)",
                                     fontSize: "0.8rem",
                                     fontWeight: 500,
@@ -227,7 +227,7 @@ export default function About() {
                                     fontSize: "1.15rem",
                                     fontWeight: 600,
                                     marginBottom: "1rem",
-                                    color: "#f9fafb",
+                                    color: "#2d2438",
                                 }}
                             >
                                 My Story
@@ -270,7 +270,7 @@ export default function About() {
                                     fontSize: "1.15rem",
                                     fontWeight: 600,
                                     marginBottom: "1.25rem",
-                                    color: "#f9fafb",
+                                    color: "#2d2438",
                                 }}
                             >
                                 Key Highlights
@@ -317,8 +317,8 @@ export default function About() {
                                 padding: "1.5rem 2rem",
                                 borderRadius: "var(--radius-card)",
                                 background:
-                                    "linear-gradient(135deg, rgba(124,58,237,0.12), rgba(56,189,248,0.08))",
-                                border: "1px solid rgba(124,58,237,0.25)",
+                                    "linear-gradient(135deg, rgba(142,110,225,0.08), rgba(225,110,181,0.05))",
+                                border: "1px solid rgba(142,110,225,0.15)",
                             }}
                         >
                             <h3

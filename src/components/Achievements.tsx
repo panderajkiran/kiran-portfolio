@@ -16,21 +16,21 @@ const categoryColors: Record<string, { bg: string; border: string; text: string 
     certification: {
         bg: "rgba(251,191,36,0.1)",
         border: "rgba(251,191,36,0.3)",
-        text: "#fbbf24",
+        text: "#8e6ee1",
     },
     growth: {
         bg: "rgba(74,222,128,0.1)",
         border: "rgba(74,222,128,0.3)",
-        text: "#4ade80",
+        text: "#e16eb5",
     },
     leadership: {
-        bg: "rgba(56,189,248,0.1)",
-        border: "rgba(56,189,248,0.3)",
+        bg: "rgba(225,110,181,0.1)",
+        border: "rgba(225,110,181,0.3)",
         text: "var(--accent-blue-light)",
     },
     academic: {
-        bg: "rgba(124,58,237,0.12)",
-        border: "rgba(124,58,237,0.35)",
+        bg: "rgba(142,110,225,0.12)",
+        border: "rgba(142,110,225,0.35)",
         text: "var(--accent-violet-light)",
     },
 };
@@ -154,7 +154,7 @@ export default function Achievements() {
                                         fontFamily: "Sora, sans-serif",
                                         fontSize: "1.05rem",
                                         fontWeight: 700,
-                                        color: "#f9fafb",
+                                        color: "#2d2438",
                                         marginBottom: "0.35rem",
                                         lineHeight: 1.4,
                                     }}

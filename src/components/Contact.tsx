@@ -68,7 +68,7 @@ export default function Contact() {
                         position: "absolute",
                         inset: 0,
                         background:
-                            "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(124,58,237,0.12) 0%, transparent 65%)",
+                            "radial-gradient(ellipse 70% 60% at 50% 50%, rgba(142,110,225,0.08) 0%, transparent 65%)",
                         pointerEvents: "none",
                     }}
                 />
@@ -137,7 +137,7 @@ export default function Contact() {
                                         fontFamily: "Sora, sans-serif",
                                         fontSize: "1.1rem",
                                         fontWeight: 700,
-                                        color: "#f9fafb",
+                                        color: "#2d2438",
                                         marginBottom: "0.6rem",
                                     }}
                                 >
@@ -177,7 +177,7 @@ export default function Contact() {
                                         href="https://github.com"
                                         icon={<Github size={18} />}
                                         label="github.com/kiranpandey"
-                                        color="#9ca3af"
+                                        color="#e16eb5"
                                         id="contact-github-link"
                                         external
                                     />
@@ -193,9 +193,8 @@ export default function Contact() {
                                 style={{
                                     padding: "1.75rem",
                                     borderRadius: "var(--radius-card)",
-                                    background:
-                                        "linear-gradient(135deg, rgba(124,58,237,0.18), rgba(56,189,248,0.1))",
-                                    border: "1px solid rgba(124,58,237,0.3)",
+                                    background: "linear-gradient(135deg, rgba(142,110,225,0.08), rgba(225,110,181,0.05))",
+                                    border: "1px solid rgba(142,110,225,0.15)",
                                     display: "flex",
                                     flexDirection: "column",
                                     gap: "1rem",
@@ -206,7 +205,7 @@ export default function Contact() {
                                         fontFamily: "Sora, sans-serif",
                                         fontSize: "1rem",
                                         fontWeight: 700,
-                                        color: "#f9fafb",
+                                        color: "#2d2438",
                                     }}
                                 >
                                     Quick Links
@@ -252,7 +251,7 @@ export default function Contact() {
                                     fontFamily: "Sora, sans-serif",
                                     fontSize: "1.15rem",
                                     fontWeight: 700,
-                                    color: "#f9fafb",
+                                    color: "#2d2438",
                                     marginBottom: "1.5rem",
                                 }}
                             >
@@ -272,13 +271,13 @@ export default function Contact() {
                                         textAlign: "center",
                                     }}
                                 >
-                                    <CheckCircle2 size={48} color="#4ade80" />
+                                    <CheckCircle2 size={48} color="#e16eb5" />
                                     <h4
                                         style={{
                                             fontFamily: "Sora, sans-serif",
                                             fontSize: "1.1rem",
                                             fontWeight: 700,
-                                            color: "#f9fafb",
+                                            color: "#2d2438",
                                         }}
                                     >
                                         Message Sent!
@@ -338,7 +337,7 @@ export default function Contact() {
                                                 width: "100%",
                                                 padding: "0.85rem 1rem",
                                                 borderRadius: "12px",
-                                                background: "rgba(15,23,42,0.6)",
+                                                background: "var(--glass-bg)",
                                                 border: errors.message
                                                     ? "1px solid rgba(248,113,113,0.5)"
                                                     : "1px solid var(--glass-border)",
@@ -355,7 +354,7 @@ export default function Contact() {
                                             <p
                                                 style={{
                                                     fontSize: "0.78rem",
-                                                    color: "#f87171",
+                                                    color: "#a829c9",
                                                     marginTop: "0.3rem",
                                                     display: "flex",
                                                     alignItems: "center",
@@ -454,8 +453,8 @@ function ContactLink({
                     width: "36px",
                     height: "36px",
                     borderRadius: "10px",
-                    background: `rgba(124,58,237,0.1)`,
-                    border: `1px solid rgba(124,58,237,0.2)`,
+                    background: `rgba(142,110,225,0.05)`,
+                    border: `1px solid rgba(142,110,225,0.1)`,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -514,7 +513,7 @@ function FormField({
                     width: "100%",
                     padding: "0.85rem 1rem",
                     borderRadius: "12px",
-                    background: "rgba(15,23,42,0.6)",
+                    background: "var(--glass-bg)",
                     border: error
                         ? "1px solid rgba(248,113,113,0.5)"
                         : "1px solid var(--glass-border)",
@@ -529,7 +528,7 @@ function FormField({
                 <p
                     style={{
                         fontSize: "0.78rem",
-                        color: "#f87171",
+                        color: "#a829c9",
                         marginTop: "0.3rem",
                         display: "flex",
                         alignItems: "center",

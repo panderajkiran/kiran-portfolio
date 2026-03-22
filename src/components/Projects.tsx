@@ -100,12 +100,12 @@ export default function Projects() {
                             borderRadius: "9999px",
                             background: "rgba(251,191,36,0.12)",
                             border: "1px solid rgba(251,191,36,0.3)",
-                            color: "#fbbf24",
+                            color: "#8e6ee1",
                             fontSize: "0.75rem",
                             fontWeight: 600,
                         }}
                     >
-                        <Star size={12} fill="#fbbf24" />
+                        <Star size={12} fill="#8e6ee1" />
                         Featured
                     </div>
 
@@ -119,7 +119,7 @@ export default function Projects() {
                             height: "200px",
                             borderRadius: "50%",
                             background:
-                                "radial-gradient(circle, rgba(124,58,237,0.15), transparent)",
+                                "radial-gradient(circle, rgba(142,110,225,0.15), transparent)",
                             zIndex: 0,
                         }}
                     />
@@ -141,7 +141,7 @@ export default function Projects() {
                                     fontFamily: "Sora, sans-serif",
                                     fontSize: "1.4rem",
                                     fontWeight: 700,
-                                    color: "#f9fafb",
+                                    color: "#2d2438",
                                     marginBottom: "0.75rem",
                                     lineHeight: 1.3,
                                 }}
@@ -279,7 +279,7 @@ export default function Projects() {
                                     fontFamily: "Sora, sans-serif",
                                     fontSize: "1rem",
                                     fontWeight: 700,
-                                    color: "#f9fafb",
+                                    color: "#2d2438",
                                     marginBottom: "0.6rem",
                                     lineHeight: 1.4,
                                 }}
@@ -399,7 +399,7 @@ export default function Projects() {
                                         fontFamily: "Sora, sans-serif",
                                         fontSize: "1.4rem",
                                         fontWeight: 700,
-                                        color: "#f9fafb",
+                                        color: "#2d2438",
                                         marginBottom: "0.75rem",
                                         paddingRight: "2.5rem",
                                         lineHeight: 1.3,

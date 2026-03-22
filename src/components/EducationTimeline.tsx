@@ -96,7 +96,7 @@ export default function EducationTimeline() {
                             top: 0,
                             bottom: 0,
                             width: "2px",
-                            background: "linear-gradient(to bottom, #7c3aed, #38bdf8, transparent)",
+                            background: "linear-gradient(to bottom, #8e6ee1, #e16eb5, transparent)",
                             transform: "translateX(-50%)",
                             transformOrigin: "top",
                         }}
@@ -155,9 +155,9 @@ export default function EducationTimeline() {
                                             width: "20px",
                                             height: "20px",
                                             borderRadius: "50%",
-                                            background: "linear-gradient(135deg, #7c3aed, #38bdf8)",
-                                            border: "3px solid #050816",
-                                            boxShadow: "0 0 0 4px rgba(124,58,237,0.25), 0 0 20px rgba(124,58,237,0.3)",
+                                            background: "linear-gradient(135deg, #8e6ee1, #e16eb5)",
+                                            border: "3px solid #fcfaff",
+                                            boxShadow: "0 0 0 4px rgba(142,110,225,0.15), 0 0 20px rgba(142,110,225,0.2)",
                                             flexShrink: 0,
                                         }}
                                     />
@@ -209,7 +209,7 @@ function EducationCard({
                         borderRadius: "9999px",
                         background: "rgba(74,222,128,0.12)",
                         border: "1px solid rgba(74,222,128,0.3)",
-                        color: "#4ade80",
+                        color: "#e552d5",
                         fontSize: "0.72rem",
                         fontWeight: 600,
                         letterSpacing: "0.05em",
@@ -221,7 +221,7 @@ function EducationCard({
                             width: 6,
                             height: 6,
                             borderRadius: "50%",
-                            background: "#4ade80",
+                            background: "#e552d5",
                             display: "inline-block",
                         }}
                     />
@@ -235,7 +235,7 @@ function EducationCard({
                     fontFamily: "Sora, sans-serif",
                     fontSize: "1.05rem",
                     fontWeight: 700,
-                    color: "#f9fafb",
+                    color: "#ffffff",
                     marginBottom: "0.4rem",
                     lineHeight: 1.4,
                 }}
@@ -288,8 +288,8 @@ function EducationCard({
                         alignItems: "center",
                         padding: "0.3rem 0.85rem",
                         borderRadius: "9999px",
-                        background: "rgba(56,189,248,0.1)",
-                        border: "1px solid rgba(56,189,248,0.25)",
+                        background: "rgba(229,82,213,0.1)",
+                        border: "1px solid rgba(229,82,213,0.25)",
                         color: "var(--accent-blue-light)",
                         fontSize: "0.8rem",
                         fontWeight: 600,

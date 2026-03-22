@@ -93,7 +93,7 @@ export default function Navbar() {
                             fontSize: "1.4rem",
                             fontWeight: 700,
                             background:
-                                "linear-gradient(135deg, #a78bfa, #38bdf8)",
+                                "linear-gradient(135deg, #8e6ee1, #e16eb5)",
                             WebkitBackgroundClip: "text",
                             WebkitTextFillColor: "transparent",
                             backgroundClip: "text",

@@ -9,145 +9,104 @@ export default function ThreeBackground() {
         const canvas = canvasRef.current;
         if (!canvas) return;
 
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
         let animationId: number;
-        let isActive = true;
+        let particles: Particle[] = [];
 
-        // Dynamic import of Three.js to avoid SSR issues
-        const initThree = async () => {
-            const THREE = await import("three");
+        class Particle {
+            x: number;
+            y: number;
+            radius: number;
+            vx: number;
+            vy: number;
+            alpha: number;
+            color: string;
+            sinOffset: number;
+            sinSpeed: number;
 
-            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(
-                60,
-                canvas.clientWidth / canvas.clientHeight,
-                0.1,
-                1000
-            );
-            camera.position.z = 5;
-
-            // Abstract torus knot mesh
-            const geometry = new THREE.TorusKnotGeometry(1.2, 0.38, 120, 18);
-            const material = new THREE.MeshPhongMaterial({
-                color: 0x7c3aed,
-                emissive: 0x3b0f8c,
-                specular: 0x38bdf8,
-                shininess: 80,
-                transparent: true,
-                opacity: 0.22,
-                wireframe: false,
-            });
-            const mesh = new THREE.Mesh(geometry, material);
-            scene.add(mesh);
-
-            // Wireframe layer on top
-            const wireMat = new THREE.MeshBasicMaterial({
-                color: 0xa78bfa,
-                wireframe: true,
-                transparent: true,
-                opacity: 0.08,
-            });
-            const wireMesh = new THREE.Mesh(geometry, wireMat);
-            scene.add(wireMesh);
-
-            // Ambient + point lights
-            const ambient = new THREE.AmbientLight(0x7c3aed, 0.6);
-            scene.add(ambient);
-
-            const pointLight1 = new THREE.PointLight(0x38bdf8, 2, 20);
-            pointLight1.position.set(4, 4, 4);
-            scene.add(pointLight1);
-
-            const pointLight2 = new THREE.PointLight(0x7c3aed, 1.5, 20);
-            pointLight2.position.set(-4, -2, 2);
-            scene.add(pointLight2);
-
-            // Floating particles
-            const particleGeo = new THREE.BufferGeometry();
-            const particleCount = 80;
-            const positions = new Float32Array(particleCount * 3);
-            for (let i = 0; i < particleCount * 3; i++) {
-                positions[i] = (Math.random() - 0.5) * 12;
+            constructor() {
+                this.x = Math.random() * window.innerWidth;
+                this.y = Math.random() * window.innerHeight;
+                // Random size between 3 and 10
+                this.radius = Math.random() * 7 + 3;
+                
+                // Slow drifting speeds
+                this.vx = (Math.random() - 0.5) * 0.3;
+                this.vy = Math.random() * -0.5 - 0.2; // Always floating upwards
+                
+                this.alpha = Math.random() * 0.4 + 0.1;
+                
+                // Pick between Rust Orange and Muted Olive Green for the particles
+                const isOrange = Math.random() > 0.4;
+                // Lavender: 142, 110, 225
+                // Rose: 225, 110, 181
+                this.color = isOrange 
+                    ? `rgba(142, 110, 225, ${this.alpha * 0.4})`
+                    : `rgba(225, 110, 181, ${this.alpha * 0.4})`;
+                
+                this.sinOffset = Math.random() * Math.PI * 2;
+                this.sinSpeed = Math.random() * 0.02 + 0.01;
             }
-            particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-            const particleMat = new THREE.PointsMaterial({
-                color: 0xa78bfa,
-                size: 0.04,
-                transparent: true,
-                opacity: 0.5,
+
+            update() {
+                // Add a little sinusoidal wave to the horizontal movement for natural floating
+                this.x += this.vx + Math.sin(this.sinOffset) * 0.2;
+                this.y += this.vy;
+                this.sinOffset += this.sinSpeed;
+
+                // Wrap around screen beautifully
+                if (this.x < -20) this.x = window.innerWidth + 20;
+                if (this.x > window.innerWidth + 20) this.x = -20;
+                
+                if (this.y < -20) {
+                    this.y = window.innerHeight + 20;
+                    this.x = Math.random() * window.innerWidth;
+                }
+            }
+
+            draw() {
+                if (!ctx) return;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        const resize = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            // Adjust particle count based on screen width (mobile = fewer particles)
+            const particleCount = window.innerWidth < 768 ? 20 : 45;
+            
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        };
+
+        window.addEventListener("resize", resize);
+        resize();
+
+        const animate = () => {
+            // Very soft clear to leave subtle trails
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(p => {
+                p.update();
+                p.draw();
             });
-            const particles = new THREE.Points(particleGeo, particleMat);
-            scene.add(particles);
-
-            const clock = new THREE.Clock();
-            let mouseX = 0;
-            let mouseY = 0;
-
-            const onMouseMove = (e: MouseEvent) => {
-                mouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
-                mouseY = (e.clientY / window.innerHeight - 0.5) * 0.5;
-            };
-            window.addEventListener("mousemove", onMouseMove);
-
-            const onResize = () => {
-                if (!canvas) return;
-                camera.aspect = canvas.clientWidth / canvas.clientHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-            };
-            window.addEventListener("resize", onResize);
-
-            const animate = () => {
-                if (!isActive) return;
-                animationId = requestAnimationFrame(animate);
-
-                const t = clock.getElapsedTime();
-
-                mesh.rotation.x = t * 0.12 + mouseY * 0.3;
-                mesh.rotation.y = t * 0.18 + mouseX * 0.3;
-                wireMesh.rotation.x = mesh.rotation.x;
-                wireMesh.rotation.y = mesh.rotation.y;
-
-                // Sinusoidal float
-                mesh.position.y = Math.sin(t * 0.5) * 0.18;
-                wireMesh.position.y = mesh.position.y;
-
-                particles.rotation.y = t * 0.04;
-
-                renderer.render(scene, camera);
-            };
-
-            animate();
-
-            return () => {
-                isActive = false;
-                cancelAnimationFrame(animationId);
-                window.removeEventListener("mousemove", onMouseMove);
-                window.removeEventListener("resize", onResize);
-                renderer.dispose();
-                geometry.dispose();
-                material.dispose();
-                particleGeo.dispose();
-                particleMat.dispose();
-            };
+            animationId = requestAnimationFrame(animate);
         };
 
-        let cleanup: (() => void) | undefined;
-        initThree().then((fn) => { cleanup = fn; });
-
-        const handleVisibility = () => {
-            isActive = !document.hidden;
-        };
-        document.addEventListener("visibilitychange", handleVisibility);
+        animate();
 
         return () => {
-            isActive = false;
+            window.removeEventListener("resize", resize);
             cancelAnimationFrame(animationId);
-            document.removeEventListener("visibilitychange", handleVisibility);
-            cleanup?.();
         };
     }, []);
 
@@ -155,11 +114,11 @@ export default function ThreeBackground() {
         <canvas
             ref={canvasRef}
             style={{
-                position: "absolute",
+                position: "fixed",
                 inset: 0,
                 width: "100%",
                 height: "100%",
-                zIndex: 0,
+                zIndex: -1,
                 pointerEvents: "none",
             }}
         />
